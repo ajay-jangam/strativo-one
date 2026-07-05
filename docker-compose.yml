@@ -1,0 +1,38 @@
+services:
+  strativo-mysql:
+    image: mysql:8.4
+    container_name: strativo-mysql
+    restart: unless-stopped
+
+    env_file:
+      - .env
+
+    ports:
+      - "3306:3306"
+
+    volumes:
+      - mysql-data:/var/lib/mysql
+
+    networks:
+      - strativo-network
+
+  strativo-adminer:
+    image: adminer:latest
+    container_name: strativo-adminer
+    restart: unless-stopped
+
+    ports:
+      - "8080:8080"
+
+    depends_on:
+      - strativo-mysql
+
+    networks:
+      - strativo-network
+
+volumes:
+  mysql-data:
+
+networks:
+  strativo-network:
+    driver: bridge

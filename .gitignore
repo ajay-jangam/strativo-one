@@ -1,8 +1,12 @@
 # ==========================
 # Dependencies
 # ==========================
-node_modules/
-server/node_modules/
+**/node_modules/
+
+# Package Managers
+package-lock.json
+yarn.lock
+
 # ==========================
 # Build Output
 # ==========================
@@ -32,7 +36,6 @@ pnpm-debug.log*
 .vscode/*
 !.vscode/extensions.json
 !.vscode/settings.json
-
 .idea/
 
 # ==========================
@@ -55,3 +58,9 @@ Thumbs.db
 # Docker
 # ==========================
 docker-data/
+docker-compose.override.yml
+
+# ==========================
+# Prisma
+# ==========================
+server/prisma/*.db
